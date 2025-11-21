@@ -1,27 +1,44 @@
-function login() {
+function login(e) {
 
-    //Crear las variables para usuario 
-    const usuario='santiago';
-    const clave='123456789';
+    // Si se llamó con un evento, prevenir el submit por defecto
+    if (e && e.preventDefault) {
+        e.preventDefault();
+    }
 
-    //crear variable de los input del html
+    // Crear las variables para usuario 
+    const usuario = 'santiago';
+    const clave = '1234567';
 
-    const campo_usuario=document.getElementById('username').value;
-    const campo_clave=document.getElementById('password').value;
+    // crear variable de los input del html
+    const campo_usuario = document.getElementById('username') ? document.getElementById('username').value : '';
+    const campo_clave = document.getElementById('password') ? document.getElementById('password').value : '';
 
-    //validar si el usuario  y la clave son iguales
+    // validar si el usuario y la clave son iguales
+    if (usuario === campo_usuario && clave === campo_clave) {
+        alert('Bienvenidos');
+        window.location.href = 'inicio.html';
+    } else {
+        alert('Usuario y contraseña incorrecta');
+    }
 
-if(usuario==campo_usuario && clave==campo_clave){
-    alert("Bienvenidos")
+    return false;
 
-    window.location.href='inicio.html'
 }
-else{
-    alert("Usuario y contraseña incorrecta")
-}
-return false;
 
-}
+// Asegurar que el formulario de login pase por nuestra validación y no haga submit real
+document.addEventListener('DOMContentLoaded', function () {
+    const usernameInput = document.getElementById('username');
+    if (usernameInput) {
+        const form = usernameInput.closest('form');
+        if (form) {
+            // Remover comportamiento múltiple: prevenir envío por defecto y llamar a login
+            form.addEventListener('submit', function (ev) {
+                ev.preventDefault();
+                login();
+            });
+        }
+    }
+});
 
 const listado_productos = [];
 function saveProduct() {
